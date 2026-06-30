@@ -1,0 +1,204 @@
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #1a120c;
+      --surface:   #241910;
+      --panel:     #0a0604;
+      --border:    #3a2a1a;
+      --accent:    #e8935a;
+      --accent-lt: #f5b787;
+      --op:        #3a2614;
+      --op-hover:  #4a3219;
+      --num:       #2c1f14;
+      --num-hover: #3a2a1c;
+      --eq:        #e8935a;
+      --eq-hover:  #d97a3f;
+      --text:      #f6ecdd;
+      --muted:     #a9876a;
+      --danger:    #e2584a;
+      --radius:    22px;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 20%, #2a1c10 0%, #1a120c 55%, #100b07 100%);
+      font-family: 'Space Mono', monospace;
+      padding: 20px;
+    }
+
+    /* Soft warm glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(232,147,90,0.10) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .calc-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding-left: 4px;
+    }
+
+    .calculator {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 340px;
+      box-shadow:
+        0 0 0 1px rgba(232,147,90,0.10),
+        0 24px 64px rgba(0,0,0,0.55),
+        0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Display */
+    .display {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px 14px;
+      margin-bottom: 18px;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .history {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .main-display {
+      font-family: 'Space Mono', monospace;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1;
+      margin-top: 8px;
+      transition: font-size 0.1s ease;
+    }
+
+    /* Buttons grid */
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      font-family: 'Space Mono', monospace;
+      font-size: 17px;
+      font-weight: 500;
+      border: none;
+      border-radius: 12px;
+      padding: 0;
+      height: 62px;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+      position: relative;
+      outline: none;
+      letter-spacing: -0.01em;
+    }
+
+    button:focus-visible {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    /* Number buttons */
+    .btn-num {
+      background: var(--num);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-num:hover { background: var(--num-hover); }
+
+    /* Operator buttons */
+    .btn-op {
+      background: var(--op);
+      color: var(--accent-lt);
+      border: 1px solid rgba(232,147,90,0.25);
+    }
+    .btn-op:hover { background: var(--op-hover); }
+
+    /* Function buttons (AC, +/-, %) */
+    .btn-fn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .btn-fn:hover { background: #2e2014; color: var(--text); }
+
+    /* Equals */
+    .btn-eq {
+      background: var(--eq);
+      color: #fff;
+      border: none;
+      grid-row: span 2;
+      height: auto;
+      box-shadow: 0 4px 20px rgba(232,147,90,0.4);
+    }
+    .btn-eq:hover {
+      background: var(--eq-hover);
+      box-shadow: 0 4px 28px rgba(232,147,90,0.55);
+    }
+
+    /* Zero spans 2 cols */
+    .btn-zero {
+      grid-column: span 2;
+      text-align: left;
+      padding-left: 22px;
+    }
+
+    /* Clear / backspace highlight */
+    .btn-clear { color: var(--danger); }
+    .btn-clear:hover { background: rgba(226,88,74,0.12); color: var(--danger); }
+
+    /* Active operator indicator */
+    .btn-op.active {
+      background: rgba(232,147,90,0.3);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 380px) {
+      .calculator { width: 100%; }
+      .main-display { font-size: 30px; }
+      button { height: 54px; font-size: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button { transition: none; }
+    }
+  
